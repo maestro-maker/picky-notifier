@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Picky Notifier – Options</title>
+<link rel="stylesheet" href="ui.css"></head>
+<body><div class="wrap">
+  <div class="top">
+    <img class="logo" src="icons/icon48.png" alt=""><h1>Picky Notifier</h1>
+    <span class="sp"></span>
+    <label class="chk">Pause all <span class="toggle"><input type="checkbox" id="pauseAll"><span></span></span></label>
+    <button id="testNotif">Send test notification</button>
+    <a class="btn" href="history.html" target="_blank">History</a>
+  </div>
+  <div id="testHint" class="hint" style="display:none"></div>
+
+  <div class="card">
+    <div class="row" style="margin-bottom:10px"><h2 class="grow" style="margin:0">Sources</h2>
+      <button id="checkAll" class="small">Check all now</button></div>
+    <div id="sources" class="list"></div>
+    <div id="noSources" class="muted small" style="display:none">No sources yet – add one below.</div>
+  </div>
+
+  <div class="card" id="editor">
+    <h2 id="edTitle">Add a source</h2>
+    <div class="row" style="margin-bottom:14px">
+      <div class="seg" id="typeSeg">
+        <button data-t="x">X account</button><button data-t="web">Website</button>
+        <button data-t="telegram">Telegram</button><button data-t="youtube">YouTube</button>
+      </div>
+    </div>
+
+    <div class="typeonly" data-for="x">
+      <div class="grid2">
+        <label class="f">X handle<input type="text" id="xHandle" placeholder="@solana or https://x.com/solana"></label>
+        <div class="f" style="justify-content:flex-end;display:flex"><div class="row">
+          <button id="xFollowBtn">Pick from accounts I follow…</button></div></div>
+      </div>
+      <p class="muted small">Posts are read from x.com tabs you have open (must be signed in). Turn on the background scan or an API token under Global settings to check even when you're not browsing X.</p>
+    </div>
+
+    <div class="typeonly" data-for="web">
+      <div class="grid2">
+        <label class="f">Page URL<input type="url" id="webUrl" placeholder="https://example.com/announcements"></label>
+        <label class="f">CSS selector (optional)<input type="text" id="webSel" placeholder=".news-list li"></label>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <label class="f">How to load the page<select id="webRender">
+          <option value="fetch">Fetch HTML (fast, works for most pages)</option>
+          <option value="tab">Render in a background tab (for JavaScript-built pages)</option></select></label>
+      </div>
+      <p class="muted small">Each check compares the page's text with the last check. New or changed text blocks become items. Chrome asks for access to that one site when you save.</p>
+    </div>
+
+    <div class="typeonly" data-for="telegram">
+      <label class="f">Public channel<input type="text" id="tgChannel" placeholder="@durov or https://t.me/durov"></label>
+      <p class="muted small">Only public channels with a web preview (t.me/s/name) work.</p>
+    </div>
+
+    <div class="typeonly" data-for="youtube">
+      <div class="row">
+        <button id="ytSubsBtn" class="primary">Pick from my subscriptions…</button>
+        <span class="muted small">or</span>
+        <input type="search" id="ytSearchQ" class="grow" placeholder="Search channels by name" style="width:auto">
+        <button id="ytSearchBtn">Search</button>
+      </div>
+      <div class="grid2" style="margin-top:10px">
+        <label class="f">Channel (@handle, URL or UC… id)<input type="text" id="ytInput" placeholder="@mkbhd"></label>
+        <div class="f" style="justify-content:flex-end;display:flex"><div class="row"><button id="ytResolveBtn">Look up</button><span id="ytResolved" class="muted small"></span></div></div>
+      </div>
+    </div>
+
+    <div class="grid3" style="margin-top:12px">
+      <label class="f">Display name (optional)<input type="text" id="srcName"></label>
+      <label class="f">Check every (minutes)<input type="number" id="srcInterval" min="1" value="10"></label>
+      <div class="f" style="justify-content:flex-end;display:flex"><label class="chk"><input type="checkbox" id="srcEnabled" checked> Enabled</label></div>
+    </div>
+
+    <h2 style="margin-top:18px">Rules – what gets through</h2>
+    <div class="row small" style="margin-bottom:10px">
+      <span class="muted">Presets:</span>
+      <button class="small" data-preset="all">Everything</button>
+      <button class="small" data-preset="ca">Any contract address</button>
+      <button class="small" data-preset="sol">Solana CA only</button>
+      <button class="small" data-preset="evm">EVM CA only</button>
+      <button class="small" data-preset="cash">Only these cashtags…</button>
+    </div>
+    <div class="grid2">
+      <label class="f">Include keywords (comma or new line)<textarea id="rInclude" placeholder="airdrop, launch, listing"></textarea></label>
+      <label class="f">Exclude keywords<textarea id="rExclude" placeholder="giveaway, follow &amp; RT"></textarea></label>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <label class="chk"><input type="radio" name="imode" value="any" checked> any keyword</label>
+      <label class="chk"><input type="radio" name="imode" value="all"> all keywords</label>
+      <label class="chk"><input type="checkbox" id="rCase"> case-sensitive</label>
+      <label class="chk"><input type="checkbox" id="rWhole"> whole words only</label>
+    </div>
+    <div class="grid3" style="margin-top:10px">
+      <label class="f">Regex (optional)<input type="text" id="rRegex" placeholder="\bmint(ed)?\b"></label>
+      <label class="f">Contract address<select id="rContract">
+        <option value="off">Don't care</option><option value="any">Must have a Solana or EVM address</option>
+        <option value="sol">Must have a Solana address</option><option value="evm">Must have an EVM (0x…) address</option></select></label>
+      <label class="f">Only these cashtags<input type="text" id="rCashtags" placeholder="$SOL, $BONK"></label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <label class="chk"><input type="checkbox" id="rReqCash"> must have a $cashtag</label>
+      <label class="chk"><input type="checkbox" id="rLink"> must have a link</label>
+      <label class="chk"><input type="checkbox" id="rMedia"> must have media</label>
+    </div>
+    <div class="typeonly" data-for="x" style="margin-top:10px">
+      <div class="row">
+        <label class="chk"><input type="checkbox" id="rReplies" checked> include replies</label>
+        <label class="chk"><input type="checkbox" id="rReposts" checked> include reposts</label>
+        <label class="f" style="width:130px">Min likes<input type="number" id="rLikes" min="0" value="0"></label>
+        <label class="f" style="width:130px">Min views<input type="number" id="rViews" min="0" value="0"></label>
+      </div>
+    </div>
+    <div class="typeonly" data-for="youtube" style="margin-top:10px">
+      <div class="row">
+        <label class="chk"><input type="checkbox" id="rShorts"> skip Shorts</label>
+        <label class="f" style="width:200px">Min video length (minutes)<input type="number" id="rMinLen" min="0" step="0.5" value="0"></label>
+      </div>
+    </div>
+
+    <details open><summary>Test these rules</summary>
+      <div class="grid2">
+        <label class="f">Sample post text<textarea id="tText" placeholder="Paste a post here…"></textarea></label>
+        <div>
+          <div class="row small" style="gap:12px">
+            <label class="chk"><input type="checkbox" id="tLink"> has link</label>
+            <label class="chk"><input type="checkbox" id="tMedia"> has media</label>
+            <label class="chk"><input type="checkbox" id="tReply"> is reply</label>
+            <label class="chk"><input type="checkbox" id="tRepost"> is repost</label>
+            <label class="chk"><input type="checkbox" id="tShort"> is Short</label>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <label class="f" style="width:110px">Likes<input type="number" id="tLikes" value="0"></label>
+            <label class="f" style="width:110px">Views<input type="number" id="tViews" value="0"></label>
+            <label class="f" style="width:140px">Length (sec)<input type="number" id="tLen" value=""></label>
+          </div>
+          <div id="tResult" class="result no">Paste some text to test.</div>
+          <div id="tFound" class="muted small" style="margin-top:6px"></div>
+        </div>
+      </div>
+    </details>
+
+    <div class="row" style="margin-top:14px">
+      <button id="saveBtn" class="primary">Add source</button>
+      <button id="cancelBtn" style="display:none">Cancel edit</button>
+      <span id="saveMsg" class="muted small"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Global settings</h2>
+    <div class="row">
+      <label class="chk"><input type="checkbox" id="qEnabled"> Quiet hours</label>
+      <label class="f" style="width:120px">From<input type="time" id="qStart"></label>
+      <label class="f" style="width:120px">To<input type="time" id="qEnd"></label>
+      <span class="muted small grow">Matches during quiet hours go to history without a pop-up.</span>
+    </div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+    <div class="row"><label class="chk"><input type="checkbox" id="xBg"> X background scan – briefly open each watched profile in a background tab on its interval (needs X signed in)</label></div>
+    <div class="row" style="margin-top:10px">
+      <label class="chk"><input type="checkbox" id="xApiOn"> Use my own X API bearer token instead</label>
+      <input type="password" id="xBearer" class="grow" placeholder="Bearer token (stays in this browser)" style="width:auto">
+    </div>
+    <p class="muted small">The X API needs a paid/credit plan for reading posts. Without it, the tab reader is used.</p>
+  </div>
+
+  <div class="card">
+    <h2>Import / export</h2>
+    <div class="row">
+      <button id="exportBtn">Export settings (JSON)</button>
+      <label class="chk"><input type="checkbox" id="exportSecret"> include X token</label>
+      <span class="grow"></span>
+      <input type="file" id="importFile" accept="application/json,.json" style="display:none">
+      <select id="importMode" style="width:auto"><option value="merge">Merge with current</option><option value="replace">Replace everything</option></select>
+      <button id="importBtn">Import JSON…</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="picker"><div class="box">
+  <div class="head"><strong id="pkTitle" class="grow">Pick channels</strong><button id="pkClose" class="small">✕</button></div>
+  <div class="head" style="padding-top:0">
+    <input type="search" id="pkFilter" placeholder="Filter…" class="grow">
+    <button id="pkAll" class="small">Select shown</button><button id="pkNone" class="small">Clear</button>
+  </div>
+  <div class="body" id="pkList"><p class="muted">Loading…</p></div>
+  <div class="foot"><span id="pkInfo" class="muted small grow"></span><button id="pkAdd" class="primary" disabled>Add selected</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script type="module" src="options.js"></script>
+</body></html>

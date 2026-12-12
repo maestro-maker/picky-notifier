@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1115">
+  <meta name="description" content="Picky Notifier is a Chrome extension that tracks X accounts, YouTube channels, websites and Telegram channels, and only alerts you about what you choose. All filtering stays in your browser.">
+  <title>Picky Notifier: only the notifications you actually want</title>
+  <link rel="icon" href="assets/icon128.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top wrap">
+    <a class="brand" href="#"><img src="assets/icon128.png" alt="" width="32" height="32"><span>Picky Notifier</span><small>v0.1.1</small></a>
+    <nav>
+      <a href="#demo">Demo</a>
+      <a href="#sources">Sources</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/maestro-maker/picky-notifier">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <img class="hero-icon" src="assets/icon128.png" alt="Picky Notifier icon" width="96" height="96">
+      <h1>Only the notifications<br><em>you actually want</em></h1>
+      <p class="lede">Picky Notifier tracks <b>X accounts, YouTube channels, websites and Telegram channels</b>, and only alerts you about what you choose. Everything else is dropped quietly and stays visible in History with the reason.</p>
+      <div class="actions">
+        <a class="btn-download" href="https://github.com/maestro-maker/picky-notifier/releases/latest/download/picky-notifier-v0.1.1.zip">Download v0.1.1 <span aria-hidden="true">↓</span></a>
+        <a class="btn-quiet" href="#install">Install steps</a>
+      </div>
+      <p class="meta">Chrome extension · Manifest V3 · Free · Windows, Mac and Linux</p>
+    </section>
+
+    <section id="demo" class="wrap section">
+      <h2>See it in action</h2>
+      <video class="demo" controls playsinline preload="metadata" width="1920" height="1080">
+        <source src="assets/picky-notifier-demo-pc.mp4" type="video/mp4">
+        <a href="https://github.com/maestro-maker/picky-notifier/releases/download/v0.1.1/picky-notifier-demo-pc.mp4">Download the demo video</a>
+      </video>
+    </section>
+
+    <section id="sources" class="wrap section">
+      <h2>Four sources</h2>
+      <div class="grid">
+        <article class="card"><div class="ticon" style="background:#111">𝕏</div><h3>X accounts</h3><p>Watch accounts by @handle. Posts are read in your own signed-in X tabs. Optional background checks can open profiles on an interval.</p></article>
+        <article class="card"><div class="ticon" style="background:#c00">▶</div><h3>YouTube channels</h3><p>New uploads from channels you add by @handle, URL, search, or picked from your subscriptions. Skip Shorts if you like.</p></article>
+        <article class="card"><div class="ticon" style="background:#2b6cb0">🌐</div><h3>Websites</h3><p>Watch a page, or just part of it with a CSS selector, and get alerted when its text changes.</p></article>
+        <article class="card"><div class="ticon" style="background:#229ed9">✈</div><h3>Telegram channels</h3><p>New posts from public Telegram channels, filtered by your rules.</p></article>
+      </div>
+      <p class="rules-note">Rules per source: include and exclude keywords, regex, contract-address detection (Solana / EVM), cashtags, links and media, quiet hours, snooze and pause.</p>
+    </section>
+
+    <section id="install" class="wrap section">
+      <h2>Install in Chrome</h2>
+      <ol class="steps">
+        <li><a href="https://github.com/maestro-maker/picky-notifier/releases/latest/download/picky-notifier-v0.1.1.zip">Download the zip</a> (<code>picky-notifier-v0.1.1.zip</code>).</li>
+        <li>Unzip it somewhere permanent, for example <code>Documents\picky-notifier</code>. You'll see a folder named <code>extension</code>.</li>
+        <li>Open <code>chrome://extensions</code> in Chrome.</li>
+        <li>Turn on <b>Developer mode</b> (top-right).</li>
+        <li>Click <b>Load unpacked</b> and pick the <code>extension</code> folder (the one with <code>manifest.json</code> inside).</li>
+        <li>Pin it: click the puzzle-piece icon in the toolbar, then the pin next to Picky Notifier.</li>
+      </ol>
+      <div class="note"><b>Reload tip:</b> after updating the files, or if the extension seems stuck, open <code>chrome://extensions</code> and click the circular reload arrow on the Picky Notifier card. Your sources and history are kept.</div>
+      <div class="note"><b>X background checks are optional.</b> By default, X posts are read as they load in your own signed-in X tabs. You can turn on background checks in Options → Global settings if you want.</div>
+      <div class="actions"><a class="btn-download" href="https://github.com/maestro-maker/picky-notifier/releases/latest/download/picky-notifier-v0.1.1.zip">Download v0.1.1 <span aria-hidden="true">↓</span></a></div>
+    </section>
+
+    <section id="privacy" class="wrap section">
+      <h2>Privacy</h2>
+      <p class="privacy">All filtering stays in your browser. Settings and history are stored locally in Chrome. There is no analytics and no account, and nothing is sent anywhere except requests to the sources you add.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span>Picky Notifier v0.1.1</span> · <a href="https://github.com/maestro-maker/picky-notifier">Source on GitHub</a> · <a href="https://github.com/maestro-maker/picky-notifier/releases/tag/v0.1.1">Release v0.1.1</a>
+  </footer>
+</body>
+</html>

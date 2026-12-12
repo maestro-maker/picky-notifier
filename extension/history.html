@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Picky Notifier – History</title><link rel="stylesheet" href="ui.css"></head>
+<body><div class="wrap" style="max-width:1200px">
+<div class="top"><img class="logo" src="icons/icon48.png" alt=""><h1>History</h1><span class="sp"></span>
+  <a class="btn" href="options.html">Sources &amp; rules</a></div>
+<div class="card">
+  <div class="row" style="margin-bottom:10px">
+    <select id="fSource" style="width:auto"></select>
+    <select id="fStatus" style="width:auto"><option value="">All statuses</option><option value="matched">Matched (notified)</option><option value="hit">Matched (any)</option><option value="dropped">Dropped</option><option value="baseline">Baseline</option></select>
+    <input type="search" id="fText" class="grow" placeholder="Search text or reason" style="width:auto">
+    <span id="count" class="muted small"></span>
+    <button id="clear" class="small danger">Clear history</button>
+  </div>
+  <div style="max-height:75vh;overflow:auto"><table><thead><tr><th style="width:140px">When</th><th style="width:150px">Source</th><th>Item</th><th style="width:90px">Status</th><th style="width:230px">Why</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div></div>
+<script type="module" src="history.js"></script></body></html>

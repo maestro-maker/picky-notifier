@@ -1,0 +1,5 @@
+{"data":[
+{"id":"1001","text":"New launch $BONK CA: DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 https://t.co/abc","created_at":"2026-12-11T20:00:00.000Z","public_metrics":{"like_count":120,"impression_count":5000,"retweet_count":3,"reply_count":1},"entities":{"urls":[{"url":"https://t.co/abc","expanded_url":"https://bonk.fun"}]}},
+{"id":"1002","text":"@someone agreed","created_at":"2026-12-11T19:00:00.000Z","referenced_tweets":[{"type":"replied_to","id":"999"}],"public_metrics":{"like_count":2,"impression_count":40}},
+{"id":"1003","text":"RT @other: gm","created_at":"2026-12-11T18:00:00.000Z","referenced_tweets":[{"type":"retweeted","id":"998"}],"attachments":{"media_keys":["3_1"]},"public_metrics":{"like_count":0}}
+],"includes":{"media":[{"media_key":"3_1","type":"photo"}]}}
